@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F5F4F0;
+  --color-paper: #FFFFFF;
+  --color-warm: #EAE8E1;
+  --color-ink: #18181B;
+  --color-mute: #71717A;
+  --color-accent: #EA580C;
+
+  --font-display: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Лёгкое бумажное зерно поверх фона */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Барбер-пол в превью BLADE & CRAFT */
+@keyframes pole-spin {
+  from { background-position: 0 0; }
+  to   { background-position: 0 42.43px; }
+}
+
+.barber-pole {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #D97706 0 10px,
+    #F5F5F4 10px 20px,
+    #1F1F1F 20px 30px
+  );
+  background-size: 100% 42.43px;
+  animation: pole-spin 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barber-pole { animation: none; }
+  .animate-ping { animation: none; }
+}
